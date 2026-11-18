@@ -8,6 +8,7 @@ use Netzbewegung\NbHeadlessContentBlocks\DataProcessing\ContentBlocksJsonDataPro
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Domain\Record;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\TypoScript\AST\Node\RootNode;
 use TYPO3\CMS\Core\TypoScript\FrontendTypoScript;
@@ -200,8 +201,10 @@ final class ContentBlocksJsonDataProcessorTest extends FunctionalTestCase
     public function processReturnsProcessedDataUnchangedForUnknownTable(): void
     {
         $row = ['uid' => 1];
-        $request = (new ServerRequest('https://example.com/', 'GET'))
-            ->withAttribute('applicationType', 1);
+        $request = new ServerRequest('https://example.com/', 'GET');
+        $request = $request
+            ->withAttribute('applicationType', 1)
+            ->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $contentObjectRenderer = GeneralUtility::makeInstance(ContentObjectRenderer::class);
         $contentObjectRenderer->setRequest($request);
         $contentObjectRenderer->start($row, 'tx_unknown_table');
@@ -466,9 +469,11 @@ final class ContentBlocksJsonDataProcessorTest extends FunctionalTestCase
             ],
         ]);
 
-        $request = (new ServerRequest('https://example.com/', 'GET'))
+        $request = new ServerRequest('https://example.com/', 'GET');
+        $request = $request
             ->withAttribute('applicationType', 1)
-            ->withAttribute('frontend.typoscript', $frontendTypoScript);
+            ->withAttribute('frontend.typoscript', $frontendTypoScript)
+            ->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
 
         $row = $this->fetchContentRow(60);
@@ -502,8 +507,10 @@ final class ContentBlocksJsonDataProcessorTest extends FunctionalTestCase
      */
     private function createContentObjectRenderer(array $row): ContentObjectRenderer
     {
-        $request = (new ServerRequest('https://example.com/', 'GET'))
-            ->withAttribute('applicationType', 1);
+        $request = new ServerRequest('https://example.com/', 'GET');
+        $request = $request
+            ->withAttribute('applicationType', 1)
+            ->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
 
         $contentObjectRenderer = GeneralUtility::makeInstance(ContentObjectRenderer::class);

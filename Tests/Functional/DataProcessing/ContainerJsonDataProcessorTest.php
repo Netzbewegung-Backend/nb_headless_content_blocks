@@ -7,6 +7,7 @@ namespace Netzbewegung\NbHeadlessContentBlocks\Tests\Functional\DataProcessing;
 use Netzbewegung\NbHeadlessContentBlocks\DataProcessing\ContainerJsonDataProcessor;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -165,8 +166,10 @@ final class ContainerJsonDataProcessorTest extends FunctionalTestCase
         $pageInformation->setId((int)($row['pid'] ?? 1));
         $pageInformation->setContentFromPid((int)($row['pid'] ?? 1));
 
-        $request = (new ServerRequest('https://example.com/', 'GET'))
-            ->withAttribute('frontend.page.information', $pageInformation);
+        $request = new ServerRequest('https://example.com/', 'GET');
+        $request = $request
+            ->withAttribute('frontend.page.information', $pageInformation)
+            ->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
 
         $contentObjectRenderer = GeneralUtility::makeInstance(ContentObjectRenderer::class);

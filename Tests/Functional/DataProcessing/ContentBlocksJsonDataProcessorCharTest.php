@@ -7,6 +7,7 @@ namespace Netzbewegung\NbHeadlessContentBlocks\Tests\Functional\DataProcessing;
 use Netzbewegung\NbHeadlessContentBlocks\DataProcessing\ContentBlocksJsonDataProcessor;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -376,8 +377,10 @@ final class ContentBlocksJsonDataProcessorCharTest extends FunctionalTestCase
             ->select('*')->from('tt_content')
             ->where('uid=' . $uid)->executeQuery()->fetchAssociative();
 
-        $request = (new ServerRequest('https://example.com/', 'GET'))
-            ->withAttribute('applicationType', 1);
+        $request = new ServerRequest('https://example.com/', 'GET');
+        $request = $request
+            ->withAttribute('applicationType', 1)
+            ->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
 
         if ($withRichTextSetup) {
             $frontendTypoScript = new \TYPO3\CMS\Core\TypoScript\FrontendTypoScript(
