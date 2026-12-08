@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+
+- Release metadata: the 1.0.0 tag was created without the version bump in
+  `composer.json`/`ext_emconf.php`, so the TER publication failed tailor's
+  version validation and 1.0.0 never reached the TER. The code is identical
+  to 1.0.0; 1.0.1 is the first 1.x version published to the TER. (Packagist
+  keeps published stable version references immutable, so the 1.0.0 entry
+  there stays as published.)
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
@@ -342,7 +353,8 @@ The JSON output contract is unchanged and frozen by characterization tests.
 - Initial release: connects EXT:headless with EXT:content_blocks, converts
   Content Block records to JSON-compatible arrays.
 
-[Unreleased]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.2...1.0.0
 [0.1.2]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.0...0.1.1
