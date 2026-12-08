@@ -70,6 +70,17 @@ readonly class ContentBlocksJsonDataProcessor implements DataProcessorInterface
             $data = array_merge($data, $additionalData);
         }
 
+        // EXT:headless >= 4.9 / 5.0 reserves the variable names 'data' and
+        // 'current' when it resolves field-level dataProcessing results, so
+        // a payload exposed under 'data' (the pre-1.0 documented pattern
+        // `as = data`) is ignored there. Expose it under a non-reserved
+        // alias as well: EXT:headless <= 4.8 resolves the 'data' key,
+        // EXT:headless >= 4.9 / 5.0 falls back to the alias. TypoScript
+        // using a custom, non-reserved `as` value is returned unchanged.
+        if ($as === 'data') {
+            return ['data' => $data, 'contentBlockData' => $data];
+        }
+
         return [$as => $data];
     }
 

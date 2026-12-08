@@ -8,7 +8,9 @@ lib.contentBlock {
         data {
             dataProcessing {
                 10 = nb-content-blocks-json
-                10.as = data
+                # 'data' and 'current' are reserved variable names in
+                # EXT:headless >= 4.9 / 5.0 field-level dataProcessing.
+                10.as = contentBlockData
             }
         }
     }

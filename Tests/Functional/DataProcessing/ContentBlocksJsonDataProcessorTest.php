@@ -78,7 +78,26 @@ final class ContentBlocksJsonDataProcessorTest extends FunctionalTestCase
 
         self::assertArrayHasKey('content', $result);
         self::assertArrayNotHasKey('data', $result);
+        self::assertArrayNotHasKey('contentBlockData', $result);
         self::assertSame('HeaderSimple', $result['content']['header']);
+    }
+
+    #[Test]
+    public function processExposesPayloadUnderNonReservedAliasWhenAsIsData(): void
+    {
+        $row = $this->fetchContentRow(1);
+        $contentObjectRenderer = $this->createContentObjectRenderer($row);
+
+        $subject = $this->get(ContentBlocksJsonDataProcessor::class);
+        $result = $subject->process($contentObjectRenderer, [], ['as' => 'data'], ['data' => $row]);
+
+        // EXT:headless >= 4.9 / 5.0 ignores the reserved variable name
+        // 'data' in field-level dataProcessing results — the alias keeps
+        // TypoScript written against the old documented pattern working.
+        self::assertArrayHasKey('data', $result);
+        self::assertArrayHasKey('contentBlockData', $result);
+        self::assertSame($result['data'], $result['contentBlockData']);
+        self::assertSame('HeaderSimple', $result['data']['header']);
     }
 
     #[Test]

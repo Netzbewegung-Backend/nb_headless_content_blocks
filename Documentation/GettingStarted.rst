@@ -82,11 +82,13 @@ This extension's Site Set replaces `lib.contentBlock` with a clone of EXT:headle
             data {
                 dataProcessing {
                     10 = nb-content-blocks-json
-                    10.as = data
+                    10.as = contentBlockData
                 }
             }
         }
     }
+
+(The `as` value must not be `data` or `current` — EXT:headless reserves these variable names for field-level `dataProcessing` since 4.9 / 5.0.)
 
 Because the auto-generated mapping points at `lib.contentBlock`, your Content Blocks render as JSON without any TypoScript on your side. Only two cases need a manual mapping:
 

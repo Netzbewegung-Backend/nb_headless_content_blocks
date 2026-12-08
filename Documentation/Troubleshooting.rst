@@ -91,6 +91,15 @@ A block renders `"has no rendering definition!"` instead of JSON
 
 See `How it works <GettingStarted.rst>`__.
 
+`"data": null` on every content element after an EXT:headless upgrade
+=====================================================================
+
+**Symptom:** after upgrading EXT:headless to 4.9 / 5.0, every content element in the page JSON carries `"data": null` instead of the block data.
+
+**Cause:** EXT:headless >= 4.9 / 5.0 reserves the variable names `data` and `current` when it resolves field-level `dataProcessing` results. TypoScript that exposes the processor payload under `as = data` (the pattern documented before 1.0.0 of this extension) is ignored by these versions.
+
+**Fix:** update this extension to >= 1.0.0 — the Site Set exposes the payload under the non-reserved variable name `contentBlockData`, and the processor adds a fallback alias for `as = data`, so hand-written TypoScript keeps working. New TypoScript should use a custom `as` value instead of `data`.
+
 Container children do not render / render twice
 ===============================================
 

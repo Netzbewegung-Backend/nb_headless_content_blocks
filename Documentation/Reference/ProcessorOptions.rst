@@ -21,12 +21,16 @@ Used as `dataProcessing.10 = nb-content-blocks-json` (wired by the Site Set's `l
 | `options.dateTimeFormat`               | string | `DATE_W3C` | format for DateTime fields (PHP date format, e.g. `U` for timestamps)                                                                                         |
 +----------------------------------------+--------+------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
+..  note::
+
+    `data` and `current` are reserved variable names in EXT:headless >= 4.9 / 5.0 — a payload exposed under them via `as` renders as `null`. The processor therefore also exposes the payload under the non-reserved alias `contentBlockData` when `as` is `data`; prefer a custom `as` value in new TypoScript.
+
 Example:
 
 ..  code-block:: typoscript
 
     tt_content.vendor_myblock.fields.data.dataProcessing.10 {
-        as = data
+        as = contentBlockData
         options {
             dateTimeFormat = Y-m-d
             processing {

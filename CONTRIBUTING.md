@@ -90,7 +90,7 @@ act -j phpstan
 act -j functional_tests --matrix typo3:^13.4 --matrix php:8.2 --matrix content-blocks:^1.2 --matrix headless:^4.5 --matrix container:^3.1
 
 # functional tests - TYPO3 14.3 (only AFTER the 13.4 run has finished)
-act -j functional_tests --matrix typo3:^14.3 --matrix php:8.4 --matrix content-blocks:^2.0 --matrix headless:^5.0@RC --matrix container:^4.0
+act -j functional_tests --matrix typo3:^14.3 --matrix php:8.4 --matrix content-blocks:^2.0 --matrix headless:^5.0 --matrix container:^4.0
 ```
 
 > **Warning:** never run both functional test matrix entries at the same

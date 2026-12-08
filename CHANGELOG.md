@@ -29,6 +29,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   the `.gitattributes` export-ignores (tailor does not read
   export-ignore itself). `Documentation/` ships on purpose
   (TER/renderdocs convention).
+- composer.json now allows only stable EXT:headless releases
+  (`^4.5 || ^5.0`): the transitional `dev-master` exception is removed.
+  Pre-release versions were never installed by default anyway
+  (Composer's default minimum stability is `stable`).
+
+### Fixed
+
+- Compatibility with EXT:headless 4.9 / 5.0 (released 2026-11-27):
+  EXT:headless now reserves the variable names `data` and `current`
+  when it resolves field-level `dataProcessing` results, which made
+  every content element render `"data": null`. The Site Set now
+  exposes the payload under the non-reserved variable name
+  `contentBlockData` — the JSON output is unchanged — and the
+  `nb-content-blocks-json` processor additionally exposes the payload
+  under that alias when `as` is `data`, so hand-written TypoScript
+  using the pre-1.0 documented pattern keeps working on every
+  supported EXT:headless version.
 
 ## [0.1.2] - 2026-09-13
 

@@ -97,7 +97,7 @@ jobs:
             php: "8.2"
           - typo3: "^14.3"
             content-blocks: "^2.0"
-            headless: "^5.0@RC"
+            headless: "^5.0"
             container: "^4.0"
             php: "8.4"
     steps:
@@ -148,7 +148,7 @@ jobs:
             php: "8.2"
           - typo3: "^14.3"
             content-blocks: "^2.0"
-            headless: "^5.0@RC"
+            headless: "^5.0"
             container: "^4.0"
             php: "8.4"
     steps:
