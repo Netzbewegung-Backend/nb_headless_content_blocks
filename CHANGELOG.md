@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
 ### Added
 
 - Documentation now renders to docs.typo3.org via the official
@@ -340,7 +342,8 @@ The JSON output contract is unchanged and frozen by characterization tests.
 - Initial release: connects EXT:headless with EXT:content_blocks, converts
   Content Block records to JSON-compatible arrays.
 
-[Unreleased]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.2...HEAD
+[Unreleased]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.2...1.0.0
 [0.1.2]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/Netzbewegung-Backend/nb_headless_content_blocks/compare/0.0.26...0.1.0
